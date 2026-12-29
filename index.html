@@ -35,7 +35,7 @@
   <meta name="description" content="Data-driven pitching, strength &amp; conditioning, and fastpitch training in Lockport IL, Bensenville IL &amp; Columbus OH, plus remote coaching. 300+ college commits.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://bsfperformance.com/">
-  <link rel="preload" as="image" href="/images/hero01.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="/images/home-hero-poster.webp" fetchpriority="high">
   <meta property="og:site_name" content="BSF Performance">
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
@@ -67,6 +67,7 @@
       position: relative;
       width: 100%;
       height: calc(100vh - 60px);
+      min-height: 620px;
       margin: 60px 0 0 0;
       padding: 0;
       display: flex;
@@ -79,6 +80,7 @@
       height: 100%;
       position: relative;
       overflow: hidden;
+      background: #000;
     }
     
     .hero-background-image {
@@ -144,20 +146,21 @@
     }
 
     .hero-subtitle--single-line {
-      white-space: nowrap;
       font-size: clamp(0.45rem, 2.5vw, 1rem);
       letter-spacing: 0.01em;
     }
     
     .hero-ctas {
-      display: flex;
-      gap: 1rem;
-      justify-content: flex-start;
-      align-items: flex-start;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      max-width: 380px;
+      margin: 0;
     }
     
     .hero-ctas .btn {
-      min-width: 220px;
+      min-width: 0;
+      width: 100%;
     }
     
     @keyframes fadeInUp {
@@ -171,19 +174,19 @@
       .hero-centered {
         flex-direction: column;
         height: auto;
-        min-height: 100vh;
+        min-height: 0;
       }
       
       .hero-image-side {
         flex: none;
-        height: 40vh;
-        min-height: 300px;
+        height: auto;
+        aspect-ratio: 16 / 9;
       }
       
       .hero-content-side {
         flex: none;
         min-height: auto;
-        padding: 3rem 2rem;
+        padding: 2.5rem 1.5rem 3rem;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -213,21 +216,17 @@
       }
       
       .hero-ctas {
-        flex-direction: column;
-        justify-content: center;
-      }
-      
-      .hero-ctas .btn {
-        width: 100%;
-        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
       }
     }
 
     @media (max-width: 640px) {
-      .hero-image-side { height: 34vh; min-height: 250px; }
       .hero-title { margin-bottom: 0.9rem; }
-      .hero-subtitle { margin-bottom: 1.1rem; white-space: normal !important; }
-      .hero-ctas { gap: 0.7rem; margin-top: 0; }
+      .hero-subtitle { margin-bottom: 1.1rem; }
+    }
+    @media (max-width: 520px) {
+      .hero-ctas { grid-template-columns: 1fr; max-width: 360px; }
     }
     
     /* Mobile-only carousels */
@@ -1006,9 +1005,9 @@
 
   <!-- HERO SECTION -->
   <section class="hero-centered">
-    <!-- Left Side: Image -->
+    <!-- Left Side: Video (poster shows first; video file loads after the page is ready) -->
     <div class="hero-image-side">
-      <img width="1280" height="800" fetchpriority="high" src="images/hero01.webp" alt="BSF Performance baseball training facility showing athlete performing strength and conditioning exercises in Lockport Illinois" class="hero-background-image" loading="eager">
+      <video class="hero-background-image" id="heroVideo" muted loop playsinline preload="none" poster="images/home-hero-poster.webp" data-src="videos/home-hero.mp4" data-src-mobile="videos/home-hero-mobile.mp4" aria-label="Athletes training at BSF Performance"></video>
     </div>
     
     <!-- Right Side: Content -->
@@ -1636,6 +1635,23 @@
 
 
 
+  <script>
+    // ===== HERO VIDEO: load after the page so it never slows it down =====
+    (function () {
+      var v = document.getElementById('heroVideo');
+      if (!v) return;
+      var saveData = navigator.connection && navigator.connection.saveData;
+      if (saveData || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      function start() {
+        v.src = window.matchMedia('(max-width: 968px)').matches ? v.dataset.srcMobile : v.dataset.src;
+        v.autoplay = true;
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      }
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start);
+    })();
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
