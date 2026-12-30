@@ -1,0 +1,63 @@
+name: Publish 2027 hitting pricing
+
+# One-time: merges the approved hitting-2027 branch into main on Jan 1, 2027
+# (12:05 AM Central) and publishes. Later times are retries in case GitHub skips
+# or delays one; they do nothing once the new page is live.
+# Safe to delete after January 1, 2027.
+on:
+  schedule:
+    - cron: '5 6 1 1 *'
+    - cron: '23 6 1 1 *'
+    - cron: '53 6 1 1 *'
+    - cron: '37 8 1 1 *'
+    - cron: '37 12 1 1 *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Practice run (merge and check only, publish nothing)
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: publish-hitting-2027
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Merge and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          if [ "$DRY_RUN" != "true" ]; then
+            if [ "$(date -u +%s)" -lt "$(date -u -d '2027-01-01T06:00:00Z' +%s)" ]; then
+              echo "Before January 1, 2027 Central; not publishing."; exit 1
+            fi
+            if [ "$(date -u +%Y)" != "2027" ]; then echo "One-time job is over."; exit 0; fi
+            if curl -fsSL "https://bsfperformance.com/hitting?check=$(date +%s)" | grep -q 'GroupID=4178517'; then
+              echo "New hitting page is already live."; exit 0
+            fi
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge --no-edit origin/hitting-2027
+          grep -q 'GroupID=4178517' hitting.html
+          if grep -qi 'founder' hitting.html locations/lockport.html contact.html; then
+            echo "Founders text still present"; exit 1
+          fi
+          if [ "$DRY_RUN" = "true" ]; then
+            git push --dry-run origin HEAD:main
+            echo "Practice run passed; nothing published."; exit 0
+          fi
+          git push origin HEAD:main
+          gh workflow run pages.yml --ref main
