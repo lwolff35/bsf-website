@@ -134,9 +134,9 @@
 
     .hero-ctas {
       display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;
-      max-width: 380px; margin: 0;
+      max-width: 420px; margin: 0;
     }
-    .hero-ctas .btn { min-width: 0; width: 100%; }
+    .hero-ctas .btn, .mem-ctas .btn { min-width: 0; width: 100%; padding-left: 0.75rem; padding-right: 0.75rem; white-space: nowrap; }
 
     /* ---------- SHARED ---------- */
     .intro-wrap { max-width: 980px; margin: 0 auto; }
@@ -293,49 +293,40 @@
       padding: 3rem 3rem 2.5rem; text-align: center;
     }
     .mem-card h2 { font-size: clamp(2rem, 4.5vw, 3rem); color: #0a0a0a; margin: 0 0 0.5rem; }
-    .mem-price { font-family: var(--font-display); font-weight: 700; font-size: clamp(3.5rem, 8vw, 4.75rem); line-height: 1; letter-spacing: -0.04em; color: #0a0a0a; margin: 1rem 0 0.5rem; }
-    .mem-price small { font-size: 0.3em; font-weight: 500; letter-spacing: 0; color: rgba(0,0,0,0.55); }
-    .mem-sub { font-size: 1rem; color: rgba(0,0,0,0.65); margin: 0 0 1.75rem; }
-    .mem-timer { margin: 0 0 2rem; }
-    .mem-timer-label {
-      display: block; margin-bottom: 0.6rem;
-      font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
-      color: rgba(0,0,0,0.45);
-    }
-    .mem-timer-units {
-      display: inline-flex; align-items: baseline; gap: 0.9rem;
-      padding: 0.7rem 1.4rem; border-radius: 999px; background: #f1f1ef;
-    }
-    .mem-timer-units span { font-size: 0.75rem; font-weight: 500; color: rgba(0,0,0,0.45); }
-    .mem-timer-units b {
-      font-family: var(--font-accent); font-weight: 600; font-size: 1.3rem;
-      color: #0a0a0a; font-variant-numeric: tabular-nums; margin-right: 0.15rem;
-    }
-    .mem-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; max-width: 460px; margin: 0 auto 2.75rem; }
-    .mem-ctas .btn { width: 100%; min-width: 0; }
+    .price-step { border: 1px solid rgba(0,0,0,0.12); border-radius: 10px; padding: 2rem; margin-top: 1.5rem; }
+    .step-tag { display: inline-block; background: #0a0a0a; color: #ffffff; border-radius: 999px; padding: 0.4rem 0.9rem; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+    .price-step h3 { font-size: 1.5rem; font-weight: 700; color: #0a0a0a; margin: 0.9rem 0 0.4rem; }
+    .plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+    .plan { background: #f1f1ef; border-radius: 10px; padding: 1.5rem 1rem; }
+    .plan-name { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(0,0,0,0.6); }
+    .plan-price { display: block; font-family: var(--font-display); font-weight: 700; font-size: clamp(2.5rem, 7vw, 3.75rem); line-height: 1; letter-spacing: -0.04em; color: #0a0a0a; margin: 0.9rem 0 0.75rem; }
+    .plan-price small { font-size: 0.3em; font-weight: 500; letter-spacing: 0; color: rgba(0,0,0,0.55); }
+    .plan-note { display: block; font-size: 0.875rem; color: rgba(0,0,0,0.6); }
+    .mem-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; max-width: 460px; margin: 1.5rem auto 0; }
     .btn-dark { background: #0a0a0a; color: #ffffff !important; border: none; font-weight: 500; transition: all 0.2s ease; }
     .btn-dark:hover { background: #2a2a2a; transform: scale(1.02); }
 
-    .compare-title { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(0,0,0,0.5); margin: 0 0 1rem; }
-    .compare { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-family: var(--font-body); }
-    .compare th, .compare td {
-      padding: 1rem 0.75rem; text-align: center; vertical-align: middle;
-      border-bottom: 1px solid rgba(0,0,0,0.08);
-      color: rgba(0,0,0,0.55); font-size: 0.95rem; line-height: 1.35;
-    }
-    .compare thead th { vertical-align: bottom; padding-top: 1.25rem; }
-    .compare tbody th { text-align: left; font-weight: 500; color: rgba(0,0,0,0.6); font-size: 0.875rem; }
-    .compare .col-name { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: rgba(0,0,0,0.6); }
-    .compare .col-sub { display: block; margin-top: 0.3rem; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(0,0,0,0.4); }
-    .compare .is-founders { background: #f1f1ef; color: #0a0a0a; font-weight: 600; border-bottom-color: rgba(0,0,0,0.06); }
-    .compare .is-founders .col-name { color: #0a0a0a; }
-    .compare .is-founders .col-sub { color: rgba(0,0,0,0.5); }
-    .compare thead .is-founders { border-radius: 10px 10px 0 0; }
-    .compare tbody tr:last-child .is-founders { border-radius: 0 0 10px 10px; border-bottom: none; }
-    .compare tbody tr:last-child th, .compare tbody tr:last-child td { border-bottom: none; }
-    .compare .big { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.02em; }
-    .mem-save { margin: 1.75rem 0 0; font-size: 0.95rem; color: rgba(0,0,0,0.7); line-height: 1.6; }
-    .mem-save strong { color: #0a0a0a; }
+    /* ---------- ASSESSMENT PREVIEW ---------- */
+    .rep-lead { text-align: center; margin: 4rem auto 2rem; max-width: 720px; scroll-margin-top: 90px; }
+    .rep-lead h3 { font-size: clamp(1.6rem, 3vw, 2.25rem); margin: 0; }
+    .rep-card { max-width: 1100px; margin: 0 auto; border-radius: 12px; }
+    .rep-head, .rep-foot { padding: 1.1rem 1.75rem; }
+    .rep-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid rgba(0,0,0,0.08); }
+    .rep-label { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(0,0,0,0.6); }
+    .rep-head .rep-label:first-child { color: #0a0a0a; }
+    .rep-body { display: grid; grid-template-columns: 5fr 3fr; }
+    .rep-panel { padding: 1.75rem; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 1.25rem; }
+    .rep-panel + .rep-panel { border-left: 1px solid rgba(0,0,0,0.08); }
+    .rep-spray { width: 100%; max-width: 540px; height: auto; display: block; }
+    .rep-scale { display: flex; align-items: center; gap: 0.6rem; font-size: 0.8rem; color: rgba(0,0,0,0.6); }
+    .rep-scale i { width: 110px; height: 6px; border-radius: 3px; background: linear-gradient(to right, #1d4fd8, #7fb0f5, #e9e9e9, #ff8a66, #e0162b); }
+    .rep-ovr { position: relative; width: 100%; max-width: 210px; margin: auto; }
+    .rep-ovr svg { display: block; width: 100%; height: auto; }
+    .rep-ovr div { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .rep-ovr b { font-family: var(--font-display); font-weight: 700; font-size: 4rem; line-height: 1; letter-spacing: -0.04em; color: #0a0a0a; }
+    .rep-cap { font-size: 0.8rem; color: rgba(0,0,0,0.6); text-align: center; }
+    .rep-foot { border-top: 1px solid rgba(0,0,0,0.08); text-align: center; font-size: 0.875rem; line-height: 1.7; color: rgba(0,0,0,0.65); }
+    .rep-foot strong { color: #0a0a0a; }
 
     .mem-notes {
       max-width: 860px; margin: 1.5rem auto 0;
@@ -376,6 +367,13 @@
     @media (max-width: 768px) {
       .sa-grid { grid-template-columns: 1fr; max-width: 560px; }
       .hit-gallery { display: none; }
+      .rep-body { grid-template-columns: 1fr; }
+      .rep-panel { padding: 1.5rem 1.25rem; }
+      .rep-panel + .rep-panel { border-left: none; border-top: 1px solid rgba(0,0,0,0.08); }
+      .rep-ovr { max-width: 170px; }
+      .rep-ovr b { font-size: 3.25rem; }
+      .rep-head, .rep-foot { padding: 1rem 1.25rem; }
+      .rep-label { font-size: 10px; letter-spacing: 0.1em; }
       .tech-head { margin-top: 4rem; }
       .mem-card { padding: 2.25rem 1.25rem 2rem; }
       .mem-notes { grid-template-columns: 1fr; }
@@ -389,12 +387,12 @@
     }
     @media (max-width: 520px) {
       .hero-ctas, .mem-ctas { grid-template-columns: 1fr; max-width: 360px; }
-      .compare th, .compare td { padding: 0.8rem 0.35rem; font-size: 0.8rem; }
-      .compare tbody th { font-size: 0.75rem; }
-      .compare .col-name { font-size: 0.85rem; }
-      .compare .col-sub { font-size: 8.5px; letter-spacing: 0.05em; }
-      .compare .big { font-size: 1.05rem; }
-      .compare col.label-col { width: 28%; }
+      .plan-grid { gap: 0.6rem; }
+      .price-step { padding: 1.75rem 1rem 1.25rem; }
+      .plan { padding: 1.25rem 0.25rem; min-width: 0; }
+      .plan .plan-price { font-size: 2.1rem; }
+      .plan-name { font-size: 10px; letter-spacing: 0.08em; }
+      .plan-note { font-size: 0.8rem; }
     }
     @media (max-width: 480px) {
       .chip-row { flex-wrap: nowrap; gap: 0.35rem; }
@@ -411,6 +409,7 @@
       .chip { white-space: nowrap; font-size: 9.5px; letter-spacing: 0.04em; padding: 0.45rem 0.5rem; }
     }
     @media (max-width: 374px) {
+      .plan-grid { grid-template-columns: 1fr; }
       .chip-row { gap: 0.25rem; }
       .chip { letter-spacing: 0.02em; padding: 0.4rem 0.4rem; }
     }
@@ -476,22 +475,46 @@
           "@type": "PeopleAudience",
           "suggestedMinAge": 13
         },
-        "offers": {
-          "@type": "Offer",
-          "name": "BSF Hitting Founders Membership",
-          "url": "https://bsfperformance.com/hitting#membership",
-          "priceCurrency": "USD",
-          "price": "400",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": "400",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "BSF Hitting Assessment",
+            "url": "https://bsfperformance.com/hitting#membership",
             "priceCurrency": "USD",
-            "unitCode": "MON",
-            "unitText": "month"
+            "price": "300",
+            "availability": "https://schema.org/InStock"
           },
-          "validThrough": "2026-12-31",
-          "availability": "https://schema.org/InStock"
-        },
+          {
+            "@type": "Offer",
+            "name": "BSF Hitting Membership, 12-Month Commitment",
+            "url": "https://bsfperformance.com/hitting#membership",
+            "priceCurrency": "USD",
+            "price": "450",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "450",
+              "priceCurrency": "USD",
+              "unitCode": "MON",
+              "unitText": "month"
+            },
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "BSF Hitting Membership, Month-to-Month",
+            "url": "https://bsfperformance.com/hitting#membership",
+            "priceCurrency": "USD",
+            "price": "550",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "550",
+              "priceCurrency": "USD",
+              "unitCode": "MON",
+              "unitText": "month"
+            },
+            "availability": "https://schema.org/InStock"
+          }
+        ],
         "provider": {
           "@id": "https://bsfperformance.com/#organization"
         },
@@ -631,12 +654,12 @@
 
     <div class="hero-content-side">
       <div class="hero-content">
-        <span class="launch-pill"><span class="dot" aria-hidden="true"></span>Lockport, IL &middot; Launching 12.1.2026</span>
+        <span class="launch-pill"><span class="dot" aria-hidden="true"></span>Lockport, IL</span>
         <h1 class="hero-title">HITTING<br>PERFORMANCE</h1>
         <p class="hero-subtitle">A comprehensive, year-round hitting development program built on the science and the art of hitting.</p>
 
         <div class="hero-ctas">
-          <a href="https://tms.ezfacility.com/OnlineRegistrations/Register.aspx?CompanyID=477&amp;GroupID=4178543" class="btn btn-primary" target="_blank" rel="noopener">GET STARTED</a>
+          <a href="https://tms.ezfacility.com/OnlineRegistrations/Register.aspx?CompanyID=477&amp;GroupID=4178517" class="btn btn-primary" target="_blank" rel="noopener">GET STARTED</a>
           <a href="https://bookings.cloud.microsoft/book/BSFHitting@bojacksonselitesports.com/s/xO1AFawI10C7HE1qTzkO1g2?ismsaljsauthenabled" class="btn btn-book" target="_blank" rel="noopener">BOOK A CALL</a>
         </div>
       </div>
@@ -700,6 +723,34 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- Assessment preview -->
+      <div id="assessment" class="rep-lead reveal">
+        <span class="eyebrow">WHERE IT STARTS</span>
+        <h3>Your swing and your power, on one report.</h3>
+      </div>
+      <div class="hit-card rep-card reveal">
+        <div class="rep-head">
+          <span class="rep-label">Sample Report</span>
+          <span class="rep-label">College Hitter</span>
+        </div>
+        <div class="rep-body">
+          <div class="rep-panel">
+            <span class="rep-label">Spray Chart</span>
+            <img class="rep-spray" src="images/hit-spray-sample.webp" alt="Sample spray chart from a BSF hitting assessment, with each batted ball colored by exit velocity" width="921" height="567" loading="lazy">
+            <span class="rep-scale">Exit velo 70 <i aria-hidden="true"></i> 100+ mph</span>
+          </div>
+          <div class="rep-panel">
+            <span class="rep-label">Player Overall</span>
+            <div class="rep-ovr">
+              <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="#e5e7eb" stroke-width="13" stroke-linecap="round" stroke-dasharray="377.0 502.7" transform="rotate(135 100 100)"/><circle cx="100" cy="100" r="80" fill="none" stroke="#15803d" stroke-width="13" stroke-linecap="round" stroke-dasharray="279.0 502.7" transform="rotate(135 100 100)"/></svg>
+              <div><b>74</b></div>
+            </div>
+            <span class="rep-cap">Percentile vs. college athletes</span>
+          </div>
+        </div>
+        <div class="rep-foot"><strong>What we test:</strong> exit velocity, launch angle, distance, bat speed, time to contact, power, strength, sprint speed, and grip.</div>
       </div>
     </div>
   </section>
@@ -785,12 +836,12 @@
 
       <div class="inc-grid">
         <div class="hit-card inc-card reveal stagger-1">
-          <h3>Full Assessment</h3>
-          <p>Swing metrics, batted-ball data, and athletic testing to set your baseline.</p>
+          <h3>Hitting Lab</h3>
+          <p>Two 45-minute small-group sessions a week, max four hitters.</p>
         </div>
         <div class="hit-card inc-card reveal stagger-2">
-          <h3>Hitting Lab</h3>
-          <p>Two 45-minute small-group sessions a week, max four hitters, plus additional cage access 6 days a week.</p>
+          <h3>Cage Access</h3>
+          <p>Additional cage access 6 days a week for your own work.</p>
         </div>
         <div class="hit-card inc-card reveal stagger-3">
           <h3>Strength Training</h3>
@@ -848,65 +899,36 @@
   <section id="membership" class="section-light" style="padding: 5rem 0;">
     <div class="container">
       <div class="mem-card reveal">
-        <h2>FOUNDERS MEMBERSHIP</h2>
-        <div class="mem-price">$400<small>/month</small></div>
-        <p class="mem-sub">Rate locked in &middot; FREE initial assessment &middot; Month-to-month</p>
+        <h2>PRICING</h2>
 
-        <div class="mem-timer" id="foundersTimer">
-          <span class="mem-timer-label">Founders pricing ends in</span>
-          <div class="mem-timer-units" aria-label="Time until Founders pricing ends on December 31, 2026">
-            <span><b data-cd="d">--</b>d</span>
-            <span><b data-cd="h">--</b>h</span>
-            <span><b data-cd="m">--</b>m</span>
-            <span><b data-cd="s">--</b>s</span>
+        <div class="price-step">
+          <span class="step-tag">Step 1</span>
+          <h3>Hitting Assessment</h3>
+          <span class="plan-price">$300</span>
+          <span class="plan-note">One-time. Required before training.</span>
+          <div class="mem-ctas">
+            <a href="https://tms.ezfacility.com/OnlineRegistrations/Register.aspx?CompanyID=477&amp;GroupID=4178517" class="btn btn-dark" target="_blank" rel="noopener">GET STARTED</a>
+            <a href="https://bookings.cloud.microsoft/book/BSFHitting@bojacksonselitesports.com/s/xO1AFawI10C7HE1qTzkO1g2?ismsaljsauthenabled" class="btn btn-book" target="_blank" rel="noopener">BOOK A CALL</a>
           </div>
         </div>
 
-        <div class="mem-ctas">
-          <a href="https://tms.ezfacility.com/OnlineRegistrations/Register.aspx?CompanyID=477&amp;GroupID=4178543" class="btn btn-dark" target="_blank" rel="noopener">GET STARTED</a>
-          <a href="https://bookings.cloud.microsoft/book/BSFHitting@bojacksonselitesports.com/s/xO1AFawI10C7HE1qTzkO1g2?ismsaljsauthenabled" class="btn btn-book" target="_blank" rel="noopener">BOOK A CALL</a>
+        <div class="price-step">
+          <span class="step-tag">Step 2</span>
+          <h3>Training Membership</h3>
+          <span class="plan-note">Separate from the assessment. Choose monthly or 12-month.</span>
+          <div class="plan-grid">
+            <div class="plan">
+              <span class="plan-name">12-Month</span>
+              <span class="plan-price">$450<small>/month</small></span>
+              <span class="plan-note">12-month commitment</span>
+            </div>
+            <div class="plan">
+              <span class="plan-name">Monthly</span>
+              <span class="plan-price">$550<small>/month</small></span>
+              <span class="plan-note">Month-to-month</span>
+            </div>
+          </div>
         </div>
-
-        <p class="compare-title">Founders vs. 2027 Pricing</p>
-        <table class="compare">
-          <colgroup><col class="label-col"><col><col><col></colgroup>
-          <thead>
-            <tr>
-              <th scope="col"><span class="sr-only">Pricing</span></th>
-              <th scope="col" class="is-founders"><span class="col-name">Founders</span><span class="col-sub">Through 12/31/26</span></th>
-              <th scope="col"><span class="col-name">2027 Annual</span><span class="col-sub">Starts 1/1/27</span></th>
-              <th scope="col"><span class="col-name">2027 Monthly</span><span class="col-sub">Starts 1/1/27</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Monthly</th>
-              <td class="is-founders"><span class="big">$400</span></td>
-              <td><span class="big">$450</span></td>
-              <td><span class="big">$550</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Assessment</th>
-              <td class="is-founders">FREE</td>
-              <td>$300</td>
-              <td>$300</td>
-            </tr>
-            <tr>
-              <th scope="row">Commitment</th>
-              <td class="is-founders">Month-to-Month</td>
-              <td>12 Months</td>
-              <td>Month-to-Month</td>
-            </tr>
-            <tr>
-              <th scope="row">First Payment</th>
-              <td class="is-founders"><span class="big">$400</span></td>
-              <td>$750</td>
-              <td>$850</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <p class="mem-save">Founders save <strong>$900</strong> in year one vs. the 2027 annual rate, or <strong>$2,100</strong> vs. 2027 month-to-month, with no 12&#8209;month commitment.</p>
       </div>
 
       <div class="mem-notes reveal">
@@ -1012,26 +1034,6 @@
 
   <script>
     function toggleImageColor(img) { img.classList.toggle('colored'); }
-
-    // ===== FOUNDERS COUNTDOWN (ends Jan 1, 2027, 12:00 AM Central) =====
-    (function () {
-      var launch = new Date('2027-01-01T00:00:00-06:00').getTime();
-      var box = document.getElementById('foundersTimer');
-      if (!box) return;
-      var el = {};
-      ['d', 'h', 'm', 's'].forEach(function (k) { el[k] = box.querySelector('[data-cd="' + k + '"]'); });
-      function pad(n) { return n < 10 ? '0' + n : '' + n; }
-      function tick() {
-        var diff = launch - Date.now();
-        if (diff <= 0) { box.style.display = 'none'; return; }
-        el.d.textContent = Math.floor(diff / 86400000);
-        el.h.textContent = pad(Math.floor(diff / 3600000) % 24);
-        el.m.textContent = pad(Math.floor(diff / 60000) % 60);
-        el.s.textContent = pad(Math.floor(diff / 1000) % 60);
-        setTimeout(tick, 1000 - (Date.now() % 1000));
-      }
-      tick();
-    })();
 
     // ===== HERO VIDEO: respect reduced motion =====
     (function () {

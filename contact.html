@@ -1349,7 +1349,7 @@
           destination: 'https://tms.ezfacility.com/OnlineRegistrations/Register.aspx?CompanyID=5351&GroupID=3777473#SelectRegistrationType'
         },
         'in-house|hitting|lockport': {
-          destination: 'https://tms.ezfacility.com/OnlineRegistrations/Register.aspx?CompanyID=477&GroupID=4178543'
+          destination: 'https://tms.ezfacility.com/OnlineRegistrations/Register.aspx?CompanyID=477&GroupID=4178517'
         },
         'remote|hitting|remote': {
           destination: 'https://tms.ezfacility.com/OnlineRegistrations/Register.aspx?CompanyID=477&GroupID=4178514'
@@ -1407,6 +1407,8 @@
 
         if (isStep3Active && requiresMetricTesting) {
           notice.textContent = 'This program requires a Metric Testing Evaluation before enrollment.';
+        } else if (isStep3Active && state.trainingType === 'in-house' && state.program === 'hitting') {
+          notice.textContent = 'Hitting starts with a $300 assessment before training.';
         } else {
           notice.textContent = '';
         }
